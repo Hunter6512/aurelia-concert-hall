@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>การแสดงทั้งหมด — Aurelia Concert Hall</title>
+  <meta name="description" content="ปฏิทินการแสดงของออเรเลีย คอนเสิร์ต ฮอลล์ ดนตรีคลาสสิก แจ๊ส ดนตรีไทย ครอสโอเวอร์ และคอนเสิร์ตครอบครัว">
+  <meta name="theme-color" content="#241710">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="events">
+
+  <main>
+    <section class="page-hero">
+      <div class="container reveal">
+        <div class="breadcrumb"><a href="index.html">หน้าแรก</a> / การแสดง</div>
+        <span class="eyebrow">ฤดูกาลแสดง 2569/70</span>
+        <h1>การแสดงทั้งหมด</h1>
+        <p>ค้นหาค่ำคืนที่ใช่สำหรับคุณ จากดนตรีคลาสสิกอันยิ่งใหญ่ สู่แจ๊สสุดผ่อนคลาย และมนต์เสน่ห์ของดนตรีไทย</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:60px">
+      <div class="container">
+        <div class="filters">
+          <div class="chips" id="categoryChips" role="group" aria-label="ประเภทการแสดง"></div>
+          <div class="filter-controls">
+            <select class="field" id="monthFilter" aria-label="เลือกเดือน"></select>
+            <input class="field" id="searchInput" type="search" placeholder="ค้นหาการแสดง ศิลปิน หรือบทเพลง" aria-label="ค้นหา" style="width:280px;max-width:100%">
+          </div>
+        </div>
+        <p class="result-count" id="resultCount" aria-live="polite"></p>
+        <div class="event-grid" id="eventsGrid"></div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container reveal">
+        <h2>ต้องการจองสำหรับหมู่คณะ?</h2>
+        <p>สำหรับการจอง 10 ที่นั่งขึ้นไป องค์กร หรือสถานศึกษา รับส่วนลดพิเศษสูงสุด 20%</p>
+        <div class="hero-actions"><a href="contact.html" class="btn btn-gold">ติดต่อฝ่ายขายหมู่คณะ</a></div>
+      </div>
+    </section>
+  </main>
+
+</body>
+</html>

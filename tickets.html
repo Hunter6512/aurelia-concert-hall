@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>จองบัตร — Aurelia Concert Hall</title>
+  <meta name="description" content="เลือกที่นั่งและจองบัตรการแสดงที่ออเรเลีย คอนเสิร์ต ฮอลล์">
+  <meta name="theme-color" content="#241710">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+  <script src="js/data.js" defer></script>
+  <script src="js/main.js" defer></script>
+</head>
+<body data-page="tickets">
+
+  <main>
+    <section class="page-hero" style="padding-bottom:60px">
+      <div class="container">
+        <div class="breadcrumb"><a href="index.html">หน้าแรก</a> / จองบัตร</div>
+        <h1>จองบัตรการแสดง</h1>
+        <p>เลือกการแสดง เลือกที่นั่งที่ใช่ แล้วเตรียมพร้อมสำหรับค่ำคืนแห่งดนตรี</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:50px">
+      <div class="container booking-layout">
+        <div style="display:grid;gap:1.6rem;min-width:0">
+          <div class="panel">
+            <h2 class="step-title"><span class="step-num">1</span>เลือกการแสดง</h2>
+            <select class="field event-picker" id="eventSelect" aria-label="เลือกการแสดง"></select>
+            <div class="picked-event" id="pickedEvent"></div>
+          </div>
+
+          <div class="panel">
+            <h2 class="step-title"><span class="step-num">2</span>เลือกที่นั่ง <small class="muted" style="font-family:var(--sans);font-size:.85rem;font-weight:400">(สูงสุด 8 ที่นั่ง)</small></h2>
+            <div class="seat-map-wrap">
+              <div class="seat-map" id="seatMap"></div>
+            </div>
+            <div class="legend" id="seatLegend"></div>
+          </div>
+        </div>
+
+        <aside class="panel summary" aria-label="สรุปการจอง">
+          <h2 class="step-title"><span class="step-num">3</span>สรุปการจอง</h2>
+          <p class="muted" style="font-size:.9rem;margin-bottom:.4rem">ที่นั่งที่เลือก: <strong class="gold" id="seatCount">0</strong></p>
+          <ul class="summary-list" id="summaryList" aria-live="polite"></ul>
+          <div class="sum-row"><span>ค่าบัตร</span><span id="subtotal">฿0</span></div>
+          <div class="sum-row"><span>ค่าธรรมเนียม (฿30/ใบ)</span><span id="fee">฿0</span></div>
+          <div class="sum-total"><span>ยอดรวม</span><strong id="total">฿0</strong></div>
+          <button class="btn btn-gold" id="proceedBtn" type="button" disabled>ดำเนินการต่อ</button>
+
+          <form class="checkout-form" id="checkoutForm" novalidate>
+            <div class="form-group"><label for="cName">ชื่อ-นามสกุล</label><input class="field" id="cName" name="name" required autocomplete="name"></div>
+            <div class="form-group"><label for="cEmail">อีเมล</label><input class="field" id="cEmail" name="email" type="email" required autocomplete="email"></div>
+            <div class="form-group"><label for="cPhone">เบอร์โทรศัพท์</label><input class="field" id="cPhone" name="phone" type="tel" required pattern="[0-9\- ]{9,12}" autocomplete="tel" placeholder="08X-XXX-XXXX"></div>
+            <button class="btn btn-gold" type="submit">ยืนยันการจอง</button>
+          </form>
+          <p class="note">ชำระเงินและรับบัตรที่ Box Office ก่อนเวลาแสดง · ไม่สามารถคืนบัตรได้</p>
+        </aside>
+      </div>
+    </section>
+
+    <dialog class="modal" id="confirmModal">
+      <div class="modal-body" id="confirmBody"></div>
+    </dialog>
+  </main>
+
+</body>
+</html>
