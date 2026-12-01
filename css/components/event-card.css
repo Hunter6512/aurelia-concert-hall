@@ -1,0 +1,101 @@
+/* =========================================================
+   Event cards & poster artwork (.event-art / .art-1…5)
+   Poster art is used on event cards, the event modal and
+   venue cards on the About page.
+   ========================================================= */
+
+.event-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.8rem;
+}
+
+.event-card {
+  position: relative;
+  background: linear-gradient(180deg, var(--bg-2), var(--bg));
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  overflow: hidden;
+  display: flex; flex-direction: column;
+  transition: transform .4s var(--ease), border-color .4s var(--ease), box-shadow .4s var(--ease);
+}
+.section-alt .event-card { background: linear-gradient(180deg, var(--bg), var(--bg-deep)); }
+.event-card:hover {
+  transform: translateY(-8px);
+  border-color: transparent;
+  box-shadow: var(--glow), var(--shadow-md);
+}
+
+/* ---------- Poster art ---------- */
+.event-art {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  display: flex; align-items: flex-end; justify-content: space-between;
+  padding: 1.1rem;
+  color: var(--poster-ink);
+}
+/* organ-pipe stripes */
+.event-art::before {
+  content: ""; position: absolute; inset: 0;
+  background: repeating-linear-gradient(90deg, rgb(0 0 0 / .16) 0 7px, transparent 7px 22px);
+  mask-image: linear-gradient(180deg, #000, transparent 85%);
+  -webkit-mask-image: linear-gradient(180deg, #000, transparent 85%);
+  transition: transform 1.2s var(--ease);
+}
+.event-art::after {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, transparent 40%, rgb(var(--poster-rgb) / .78));
+}
+.event-card:hover .event-art::before { transform: scale(1.08) translateX(-6px); }
+
+.art-1 { background: radial-gradient(circle at 30% 25%, rgb(var(--gold-rgb) / .55), transparent 55%), linear-gradient(135deg, var(--poster-1), var(--poster-base)); }
+.art-2 { background: radial-gradient(circle at 75% 30%, rgb(var(--gold-rgb) / .45), transparent 50%), linear-gradient(160deg, var(--poster-2), var(--poster-base)); }
+.art-3 { background: radial-gradient(ellipse at 50% 0%, rgb(var(--gold-rgb) / .5), transparent 60%), linear-gradient(180deg, var(--poster-3), var(--poster-base)); }
+.art-4 { background: radial-gradient(circle at 20% 80%, rgb(var(--gold-rgb) / .4), transparent 50%), radial-gradient(circle at 85% 20%, rgb(var(--poster-accent) / .5), transparent 45%), linear-gradient(135deg, var(--poster-1), var(--poster-base)); }
+.art-5 { background: conic-gradient(from 200deg at 50% 110%, rgb(var(--gold-rgb) / .55), transparent 25%, rgb(var(--gold-rgb) / .3) 50%, transparent 75%), linear-gradient(180deg, var(--poster-3), var(--poster-base)); }
+
+.event-glyph {
+  position: absolute; right: 7%; bottom: 8%;
+  font-family: var(--display);
+  font-size: 7rem; line-height: 1;
+  color: var(--gold); opacity: .3;
+  text-shadow: 0 0 40px rgb(var(--gold-rgb) / .6);
+  transition: transform .6s var(--ease), opacity .4s;
+}
+.event-card:hover .event-glyph, .venue:hover .event-glyph { transform: rotate(-8deg) scale(1.1); opacity: .5; }
+
+.event-date, .event-cat { position: relative; z-index: 1; }
+.event-date {
+  background: rgb(var(--poster-rgb) / .72);
+  border: 1px solid rgb(var(--gold-rgb) / .35);
+  border-radius: 12px;
+  padding: .45rem .8rem;
+  text-align: center; line-height: 1.15;
+  backdrop-filter: blur(8px);
+  color: var(--poster-ink);
+}
+.event-date .d { display: block; font-family: var(--display); font-size: 1.9rem; font-weight: 700; color: var(--gold); }
+.event-date .m { font-size: .8rem; }
+.event-cat {
+  align-self: flex-start;
+  font-size: .76rem; font-weight: 600; letter-spacing: .08em;
+  padding: .3rem .85rem; border-radius: 999px;
+  background: var(--grad-gold); color: var(--on-gold);
+  box-shadow: 0 6px 16px -6px rgb(0 0 0 / .6);
+}
+
+/* ---------- Card body ---------- */
+.event-body { padding: 1.5rem 1.5rem 1.4rem; display: flex; flex-direction: column; flex: 1; }
+.event-meta { font-size: .88rem; color: var(--gold); margin-bottom: .4rem; }
+.event-body h3 { font-size: 1.2rem; margin-bottom: .3rem; transition: color .3s; }
+.event-card:hover .event-body h3 { color: var(--gold-bright); }
+.event-performer { color: var(--muted); font-size: .95rem; margin-bottom: 1.2rem; }
+.event-foot {
+  margin-top: auto;
+  display: flex; align-items: center; justify-content: space-between; gap: .8rem; flex-wrap: wrap;
+  padding-top: 1.1rem; border-top: 1px solid var(--line-soft);
+}
+.event-foot .price { font-size: .9rem; color: var(--faint); }
+.event-foot .price strong { color: var(--text); font-weight: 600; }
+.event-foot .actions { display: flex; gap: .5rem; }

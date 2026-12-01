@@ -1,0 +1,60 @@
+/* =========================================================
+   Buttons & links
+   ========================================================= */
+
+.btn {
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: .5rem;
+  padding: .85rem 1.7rem;
+  border-radius: 999px;
+  border: 1px solid transparent;
+  font-weight: 600;
+  font-size: .98rem;
+  letter-spacing: .02em;
+  cursor: pointer;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background .25s var(--ease), color .25s var(--ease), border-color .25s var(--ease), transform .25s var(--ease), box-shadow .25s var(--ease);
+  white-space: nowrap;
+}
+
+/* Gold: metallic gradient + light sweep on hover */
+.btn-gold {
+  background: var(--grad-gold);
+  background-size: 140% 140%;
+  background-position: 0% 0%;
+  color: var(--on-gold);
+  box-shadow: 0 10px 26px -10px rgb(var(--gold-rgb) / .7), inset 0 1px 0 rgb(255 255 255 / .35);
+}
+.btn-gold::after {
+  content: ""; position: absolute; inset: 0; z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / .45) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform .7s var(--ease);
+}
+.btn-gold:hover {
+  background-position: 100% 100%;
+  transform: translateY(-2px);
+  box-shadow: 0 16px 34px -12px rgb(var(--gold-rgb) / .85), inset 0 1px 0 rgb(255 255 255 / .35);
+}
+.btn-gold:hover::after { transform: translateX(120%); }
+.btn-gold:active { transform: translateY(0); }
+
+.btn-ghost {
+  border-color: var(--line);
+  color: var(--text);
+  background: rgb(var(--text-rgb) / .02);
+  backdrop-filter: blur(6px);
+}
+.btn-ghost:hover { border-color: var(--gold); color: var(--gold); background: var(--gold-dim); }
+
+.btn-sm { padding: .5rem 1.1rem; font-size: .9rem; }
+.btn:disabled { opacity: .4; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn:disabled::after { display: none; }
+
+.link-arrow {
+  color: var(--gold); font-weight: 600;
+  display: inline-flex; align-items: center; gap: .4rem;
+}
+.link-arrow span { transition: transform .25s var(--ease); }
+.link-arrow:hover span { transform: translateX(4px); }

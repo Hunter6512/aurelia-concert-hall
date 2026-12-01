@@ -39,6 +39,79 @@ const LOGO_SVG = `
   <path d="M24 7.5l1 2-1 2-1-2z" fill="currentColor"/>
 </svg>`;
 
+/* ---------- Themes ----------
+   Each id matches html[data-theme="id"] in css/themes/*.css.
+   bg / accent are only used to draw the swatch in the menu. */
+const THEMES = [
+  { id: 'aurelia',  name: 'ออเรเลีย โกลด์',   desc: 'น้ำตาลไม้สักและทองคำ (ค่าเริ่มต้น)', bg: '#241710', accent: '#D4AF37' },
+  { id: 'noir',     name: 'นัวร์ แชมเปญ',     desc: 'ดำถ่านและทองแชมเปญ',                bg: '#121212', accent: '#C9A96E' },
+  { id: 'midnight', name: 'มิดไนท์ บลู',       desc: 'น้ำเงินยามค่ำคืนและทองอุ่น',          bg: '#0f1626', accent: '#DDBA62' },
+  { id: 'bordeaux', name: 'บอร์โดซ์ เวลเวต',  desc: 'แดงไวน์กำมะหยี่แบบโรงอุปรากร',       bg: '#2a0f17', accent: '#E2B95C' },
+  { id: 'ivory',    name: 'ไอวอรี่ มาติเน่',   desc: 'โหมดสว่าง ครีมงาช้างและทองโบราณ',     bg: '#F7F1E7', accent: '#85651A' },
+];
+const THEME_KEY = 'aurelia-theme';
+
+function applyTheme(id, animate = false) {
+  const theme = THEMES.find(t => t.id === id) || THEMES[0];
+  const root = document.documentElement;
+  if (animate) {
+    root.classList.add('theme-fade');
+    setTimeout(() => root.classList.remove('theme-fade'), 500);
+  }
+  root.dataset.theme = theme.id;
+  const meta = $('meta[name="theme-color"]');
+  if (meta) meta.content = theme.bg;
+  try { localStorage.setItem(THEME_KEY, theme.id); } catch (e) { /* storage unavailable */ }
+  $$('.theme-option').forEach(b => b.setAttribute('aria-checked', b.dataset.themeSet === theme.id));
+}
+
+function renderThemeSwitcher() {
+  const wrap = document.createElement('div');
+  wrap.className = 'theme-switch';
+  wrap.innerHTML = `
+    <button class="theme-toggle" type="button" aria-label="เลือกธีมการออกแบบ" aria-haspopup="true" aria-expanded="false" aria-controls="themeMenu">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.9 1.8-1.9 0-.5-.2-.9-.5-1.3-.3-.3-.5-.8-.5-1.3 0-1 .8-1.9 1.9-1.9H17a4 4 0 0 0 4-4C21 6.4 17 3 12 3z"/>
+        <circle cx="7.5" cy="11" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/>
+        <circle cx="15.5" cy="7.5" r="1.2" fill="currentColor"/>
+      </svg>
+    </button>
+    <div class="theme-menu" id="themeMenu" role="menu" aria-label="ธีมการออกแบบ">
+      <p class="theme-menu-title">ธีมการออกแบบ</p>
+      ${THEMES.map(t => `
+        <button class="theme-option" type="button" role="menuitemradio" aria-checked="false" data-theme-set="${t.id}">
+          <span class="swatch" style="--sw-bg:${t.bg};--sw-ac:${t.accent}"></span>
+          <span class="label">${t.name}<small>${t.desc}</small></span>
+          <svg class="tick" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+        </button>`).join('')}
+    </div>`;
+
+  const toggle = $('.theme-toggle', wrap);
+  const menu = $('.theme-menu', wrap);
+  const setOpen = open => {
+    menu.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', open);
+  };
+  toggle.addEventListener('click', ev => {
+    ev.stopPropagation();
+    const open = !menu.classList.contains('open');
+    setOpen(open);
+    if (open) ($('.theme-option[aria-checked="true"]', menu) || $('.theme-option', menu)).focus();
+  });
+  menu.addEventListener('click', ev => {
+    const opt = ev.target.closest('.theme-option');
+    if (!opt) return;
+    applyTheme(opt.dataset.themeSet, true);
+    setOpen(false);
+    toggle.focus();
+  });
+  document.addEventListener('click', ev => { if (!wrap.contains(ev.target)) setOpen(false); });
+  document.addEventListener('keydown', ev => {
+    if (ev.key === 'Escape' && menu.classList.contains('open')) { setOpen(false); toggle.focus(); }
+  });
+  return wrap;
+}
+
 /* ---------- Header & Footer ---------- */
 function renderHeader() {
   const page = document.body.dataset.page;
@@ -60,9 +133,13 @@ function renderHeader() {
         ${links.map(([key, href, label]) => `<a href="${href}" class="${key === page ? 'active' : ''}" ${key === page ? 'aria-current="page"' : ''}>${label}</a>`).join('')}
         <a href="tickets.html" class="btn btn-gold btn-sm">จองบัตร</a>
       </nav>
-      <button class="nav-toggle" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      <div class="nav-tools">
+        <button class="nav-toggle" aria-label="เปิดเมนู" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
+      </div>
     </div>`;
+  $('.nav-tools', header).prepend(renderThemeSwitcher());
   document.body.prepend(header);
+  applyTheme(document.documentElement.dataset.theme);
 
   const toggle = $('.nav-toggle', header);
   toggle.addEventListener('click', () => {
@@ -404,9 +481,9 @@ function initTickets() {
     map.innerHTML = html;
   }
 
-  legend.innerHTML = Object.entries(ZONES).map(([k, z]) => `<span style="color:${z.color}"><i></i><em style="font-style:normal;color:var(--muted)">${z.name}</em></span>`).join('')
-    + `<span style="color:var(--text)"><i style="background:var(--text);box-shadow:0 0 0 2px var(--gold)"></i><em style="font-style:normal;color:var(--muted)">ที่เลือก</em></span>`
-    + `<span><i style="background:rgba(245,239,230,.08);border-color:transparent"></i>จำหน่ายแล้ว</span>`;
+  legend.innerHTML = Object.entries(ZONES).map(([k, z]) => `<span class="z-${k}"><i></i><em>${z.name}</em></span>`).join('')
+    + `<span><i class="is-selected"></i><em>ที่เลือก</em></span>`
+    + `<span><i class="is-sold"></i><em>จำหน่ายแล้ว</em></span>`;
 
   function renderSummary() {
     const seats = [...selected.entries()].sort();

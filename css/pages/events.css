@@ -1,0 +1,20 @@
+/* =========================================================
+   Events page — filter bar & results
+   ========================================================= */
+
+.filters {
+  display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; justify-content: space-between;
+  margin-bottom: 2.5rem;
+  padding: 1.1rem;
+  border: 1px solid var(--line-soft); border-radius: var(--radius);
+  background: linear-gradient(120deg, var(--bg-2), var(--bg-3));
+  box-shadow: var(--shadow-sm);
+}
+.filter-controls { display: flex; gap: .6rem; flex-wrap: wrap; }
+.filter-controls #searchInput { width: 280px; max-width: 100%; }
+
+.empty-state {
+  text-align: center; padding: 4rem 1rem; color: var(--muted);
+  border: 1px dashed var(--line); border-radius: var(--radius);
+}
+.result-count { color: var(--faint); font-size: .92rem; margin-bottom: 1.2rem; }

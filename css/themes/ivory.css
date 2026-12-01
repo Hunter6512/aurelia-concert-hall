@@ -1,0 +1,55 @@
+/* =========================================================
+   Theme: Ivory Matinée — light mode, cream paper & antique gold
+   Gold is darkened so it stays readable as text on cream.
+   Poster art stays dark (like framed prints).
+   ========================================================= */
+
+html[data-theme="ivory"] {
+  color-scheme: light;
+
+  --bg: #F7F1E7;
+  --bg-2: #F0E7D8;
+  --bg-3: #E8DCC7;
+  --bg-deep: #EDE3D1;
+
+  --gold: #85651A;
+  --gold-soft: #9c7a26;
+  --gold-bright: #c9a54a;
+  --gold-deep: #6b5012;
+  --on-gold: #FFFBF2;
+
+  --text: #2A1B12;
+
+  --gold-rgb: 150 115 35;
+  --text-rgb: 42 27 18;
+  --deep-rgb: 247 241 231;
+  --shadow-rgb: 80 55 25;
+  --warm-rgb: 215 170 110;
+
+  --poster-1: #4a2c1a;
+  --poster-2: #5a2a1e;
+  --poster-3: #3d2a1a;
+  --poster-base: #1a100a;
+  --poster-rgb: 20 12 8;
+  --poster-accent: 160 80 40;
+
+  --zone-vip: #a8821f;
+  --zone-premium: #b8643a;
+  --zone-standard: #7d6b52;
+  --zone-balcony: #4f7565;
+
+  --grain-opacity: .05;
+  --grain-blend: multiply;
+
+  --shadow-md: 0 30px 50px -30px rgb(var(--shadow-rgb) / .35);
+  --shadow-lg: 0 50px 100px -30px rgb(var(--shadow-rgb) / .45);
+  --shadow-sm: 0 8px 20px -12px rgb(var(--shadow-rgb) / .3);
+}
+
+/* Gold text sits on dark poster art — use the bright gold there */
+html[data-theme="ivory"] .event-art,
+html[data-theme="ivory"] .about-visual,
+html[data-theme="ivory"] .modal-close {
+  --gold: #D4AF37;
+  --gold-rgb: 212 175 55;
+}

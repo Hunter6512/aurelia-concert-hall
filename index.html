@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("aurelia-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
@@ -35,8 +36,8 @@
           <svg viewBox="0 0 400 400" fill="none" stroke="currentColor">
             <circle cx="200" cy="200" r="190" stroke-width=".8" opacity=".35"/>
             <circle cx="200" cy="200" r="172" stroke-width=".5" opacity=".25" stroke-dasharray="2 6"/>
-            <path d="M70 320V190a130 130 0 0 1 260 0v130" stroke-width="2"/>
-            <path d="M92 320V196a108 108 0 0 1 216 0v124" stroke-width=".8" opacity=".6"/>
+            <path d="M70 320V178L200 72l130 106v142" stroke-width="2" stroke-linejoin="round"/>
+            <path d="M92 320V188L200 100l108 88v132" stroke-width=".8" opacity=".6" stroke-linejoin="round"/>
             <g stroke-width="5" stroke-linecap="round">
               <path class="pipe" d="M128 320V232" style="animation-delay:.0s"/>
               <path class="pipe" d="M148 320V206" style="animation-delay:.3s"/>
@@ -50,7 +51,7 @@
             </g>
             <path d="M50 322h300" stroke-width="2.5" stroke-linecap="round"/>
             <path d="M80 336h240" stroke-width="1" opacity=".5"/>
-            <path d="M200 40l6 12-6 12-6-12z" fill="currentColor" stroke="none"/>
+            <path d="M200 34l6 12-6 12-6-12z" fill="currentColor" stroke="none"/>
             <path d="M200 92l3 6-3 6-3-6z" fill="currentColor" stroke="none" opacity=".7"/>
           </svg>
         </div>
@@ -82,8 +83,8 @@
     <!-- STATS -->
     <section class="stats">
       <div class="container stats-grid">
-        <div class="stat reveal"><strong>1,800</strong><span>ที่นั่งใน Main Hall</span></div>
-        <div class="stat reveal"><strong>2.1<small style="font-size:.45em"> วินาที</small></strong><span>ค่าความก้องกังวานของเสียง</span></div>
+        <div class="stat reveal"><strong>1,632</strong><span>ที่นั่งใน Main Hall</span></div>
+        <div class="stat reveal"><strong>1.95<small style="font-size:.45em"> วินาที</small></strong><span>ความก้องกังวาน (เมื่อมีผู้ชมเต็ม)</span></div>
         <div class="stat reveal"><strong>250+</strong><span>การแสดงต่อปี</span></div>
         <div class="stat reveal"><strong>2</strong><span>ห้องแสดงระดับโลก</span></div>
       </div>
@@ -102,12 +103,12 @@
           <article class="feature reveal">
             <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M3 12h2M7 8v8M11 5v14M15 8v8M19 10v4M21 12h0"/></svg></div>
             <h3>อะคูสติกระดับโลก</h3>
-            <p>ห้องโถงทรงกล่อง (Shoebox) พร้อมแผงสะท้อนเสียงไม้สักที่ปรับได้ ให้เสียงที่อบอุ่น ใส และกังวานไปถึงทุกที่นั่ง</p>
+            <p>ห้องโถงทรงกล่อง (Shoebox) ใต้เพดานทรงพีระมิดสูง 27.6 เมตร บุผนังไม้โอ๊กทั้งห้อง ให้เสียงที่อบอุ่น ใส และกังวานไปถึงทุกที่นั่ง</p>
           </article>
           <article class="feature reveal">
             <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 21V11a8 8 0 0 1 16 0v10M2 21h20M9 21v-6M15 21v-6M12 3V1"/></svg></div>
             <h3>สถาปัตยกรรมอันงดงาม</h3>
-            <p>ผสานศิลปะไทยร่วมสมัยกับความหรูหราแบบยุโรป ภายใต้โดมทองคำเปลวและโคมระย้าคริสตัลกว่า 3,000 ชิ้น</p>
+            <p>ผสานศิลปะไทยร่วมสมัยกับความหรูหราแบบยุโรป ภายใต้เพดานพีระมิดไม้โอ๊กที่ทอดตัวสูงเหนือเวที ประดับด้วยรายละเอียดทองคำเปลว</p>
           </article>
           <article class="feature reveal">
             <div class="feature-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 22h8M12 15v7M6 3h12l-1 7a5 5 0 0 1-10 0L6 3z"/></svg></div>

@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("aurelia-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
@@ -32,7 +33,7 @@
           <div class="chips" id="categoryChips" role="group" aria-label="ประเภทการแสดง"></div>
           <div class="filter-controls">
             <select class="field" id="monthFilter" aria-label="เลือกเดือน"></select>
-            <input class="field" id="searchInput" type="search" placeholder="ค้นหาการแสดง ศิลปิน หรือบทเพลง" aria-label="ค้นหา" style="width:280px;max-width:100%">
+            <input class="field" id="searchInput" type="search" placeholder="ค้นหาการแสดง ศิลปิน หรือบทเพลง" aria-label="ค้นหา">
           </div>
         </div>
         <p class="result-count" id="resultCount" aria-live="polite"></p>

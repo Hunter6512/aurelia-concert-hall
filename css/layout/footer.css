@@ -1,0 +1,47 @@
+/* =========================================================
+   Site footer
+   ========================================================= */
+
+.site-footer {
+  position: relative;
+  background:
+    radial-gradient(ellipse 60% 120% at 50% 0%, rgb(var(--gold-rgb) / .07), transparent 70%),
+    var(--bg-deep);
+  border-top: 1px solid var(--line);
+  padding: 4.5rem 0 2rem;
+}
+.site-footer::before {
+  content: ""; position: absolute; top: -1px; left: 50%; transform: translateX(-50%);
+  width: min(480px, 70%); height: 1px;
+  background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+}
+.footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.4fr; gap: 3rem; }
+.footer-grid h4 { font-family: var(--sans); font-size: .9rem; letter-spacing: .06em; text-transform: uppercase; color: var(--gold); margin-bottom: 1.2rem; }
+.footer-grid ul { list-style: none; padding: 0; margin: 0; }
+.footer-grid li { margin-bottom: .6rem; }
+.footer-grid li a { color: var(--muted); font-size: .95rem; transition: color .2s, padding .2s var(--ease); }
+.footer-grid li a:hover { color: var(--gold); padding-left: .3rem; }
+.footer-about p { color: var(--muted); font-size: .95rem; margin-top: 1.3rem; }
+.newsletter { display: flex; gap: .5rem; margin-top: .4rem; }
+.newsletter .field { flex: 1; }
+.footer-grid .small { font-size: .9rem; color: var(--muted); }
+
+.socials { display: flex; gap: .6rem; margin-top: 1.4rem; }
+.socials a {
+  width: 40px; height: 40px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--line); color: var(--gold);
+  transition: background .2s, color .2s, transform .25s var(--ease), box-shadow .25s;
+}
+.socials a:hover { background: var(--gold); color: var(--on-gold); transform: translateY(-3px); box-shadow: 0 10px 20px -8px rgb(var(--gold-rgb) / .6); }
+.socials svg { width: 17px; height: 17px; }
+
+.footer-bottom {
+  display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+  margin-top: 3.5rem; padding-top: 1.6rem; border-top: 1px solid var(--line-soft);
+  font-size: .85rem; color: var(--faint);
+}
+.footer-bottom a:hover { color: var(--gold); }
+
+@media (max-width: 960px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .footer-grid { grid-template-columns: 1fr; } }

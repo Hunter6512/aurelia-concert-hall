@@ -1,0 +1,35 @@
+/* =========================================================
+   Theme: Midnight Blue — deep navy night with warm gold
+   ========================================================= */
+
+html[data-theme="midnight"] {
+  --bg: #0f1626;
+  --bg-2: #141d31;
+  --bg-3: #1b2640;
+  --bg-deep: #0a101c;
+
+  --gold: #DDBA62;
+  --gold-soft: #e9cd86;
+  --gold-bright: #f6e5ad;
+  --gold-deep: #a88833;
+  --on-gold: #0f1626;
+
+  --text: #EEF0F6;
+
+  --gold-rgb: 221 186 98;
+  --text-rgb: 238 240 246;
+  --deep-rgb: 10 16 28;
+  --warm-rgb: 45 80 160;
+
+  --poster-1: #1f2c4d;
+  --poster-2: #2c2552;
+  --poster-3: #1a2a44;
+  --poster-base: #080d18;
+  --poster-rgb: 6 10 20;
+  --poster-accent: 70 100 190;
+
+  --zone-vip: #DDBA62;
+  --zone-premium: #e08f74;
+  --zone-standard: #a9b3c7;
+  --zone-balcony: #7fb3b0;
+}

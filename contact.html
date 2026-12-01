@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Noto+Serif+Thai:wght@400;500;600;700&family=Sarabun:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <script>try{var t=localStorage.getItem("aurelia-theme");if(t)document.documentElement.dataset.theme=t}catch(e){}</script>
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/data.js" defer></script>
   <script src="js/main.js" defer></script>
@@ -56,15 +57,15 @@
         <div class="split" id="travel">
           <div class="map reveal" role="img" aria-label="แผนที่ที่ตั้งออเรเลีย คอนเสิร์ต ฮอลล์">
             <svg viewBox="0 0 400 300" preserveAspectRatio="none" fill="none">
-              <path d="M0 150 C 100 140, 180 170, 400 150" stroke="rgba(212,175,55,.35)" stroke-width="10"/>
-              <path d="M210 0 C 200 100, 220 200, 205 300" stroke="rgba(212,175,55,.25)" stroke-width="7"/>
-              <path d="M0 60 L 400 85" stroke="rgba(245,239,230,.08)" stroke-width="4"/>
-              <path d="M90 0 L 120 300" stroke="rgba(245,239,230,.08)" stroke-width="4"/>
-              <path d="M320 0 L 300 300" stroke="rgba(245,239,230,.08)" stroke-width="4"/>
-              <path d="M0 240 L 400 225" stroke="rgba(245,239,230,.08)" stroke-width="4"/>
-              <rect x="250" y="180" width="90" height="70" rx="6" fill="rgba(110,140,90,.18)"/>
-              <circle cx="120" cy="150" r="7" fill="#241710" stroke="#D4AF37" stroke-width="2"/>
-              <circle cx="300" cy="153" r="7" fill="#241710" stroke="#D4AF37" stroke-width="2"/>
+              <path d="M0 150 C 100 140, 180 170, 400 150" class="map-road" stroke-width="10"/>
+              <path d="M210 0 C 200 100, 220 200, 205 300" class="map-road minor" stroke-width="7"/>
+              <path d="M0 60 L 400 85" class="map-street" stroke-width="4"/>
+              <path d="M90 0 L 120 300" class="map-street" stroke-width="4"/>
+              <path d="M320 0 L 300 300" class="map-street" stroke-width="4"/>
+              <path d="M0 240 L 400 225" class="map-street" stroke-width="4"/>
+              <rect x="250" y="180" width="90" height="70" rx="6" class="map-park"/>
+              <circle cx="120" cy="150" r="7" class="map-station" stroke-width="2"/>
+              <circle cx="300" cy="153" r="7" class="map-station" stroke-width="2"/>
             </svg>
             <div class="map-pin"><span>Aurelia Concert Hall</span><div class="dot"></div></div>
           </div>

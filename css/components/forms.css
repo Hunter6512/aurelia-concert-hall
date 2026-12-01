@@ -1,0 +1,54 @@
+/* =========================================================
+   Form fields, chips, form layout
+   ========================================================= */
+
+.field {
+  background: var(--bg);
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius-sm);
+  padding: .65rem 1rem;
+  color: var(--text);
+  min-width: 0;
+  transition: border-color .2s, box-shadow .2s;
+}
+.field:hover { border-color: var(--line); }
+.field:focus { outline: none; border-color: var(--gold); box-shadow: 0 0 0 4px rgb(var(--gold-rgb) / .15); }
+.field::placeholder { color: var(--faint); }
+select.field {
+  appearance: none; -webkit-appearance: none;
+  padding-right: 2.4rem;
+  background-image: linear-gradient(45deg, transparent 50%, var(--gold) 50%), linear-gradient(135deg, var(--gold) 50%, transparent 50%);
+  background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+  background-size: 5px 5px; background-repeat: no-repeat;
+  cursor: pointer;
+}
+select.field option { background: var(--bg-2); color: var(--text); }
+textarea.field { min-height: 140px; resize: vertical; }
+
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+.chip {
+  padding: .45rem 1.1rem; border-radius: 999px;
+  border: 1px solid var(--line-soft);
+  background: transparent; cursor: pointer;
+  font-size: .92rem; color: var(--muted);
+  transition: all .2s;
+}
+.chip:hover { border-color: var(--line); color: var(--text); background: var(--gold-dim); }
+.chip.active {
+  background: var(--grad-gold); border-color: var(--gold); color: var(--on-gold); font-weight: 600;
+  box-shadow: 0 6px 18px -8px rgb(var(--gold-rgb) / .8);
+}
+
+.form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.1rem; }
+.form-grid .full { grid-column: 1 / -1; }
+.form-group { display: flex; flex-direction: column; gap: .4rem; }
+.form-group label { font-size: .9rem; color: var(--muted); }
+.form-group .field { width: 100%; }
+.form-success {
+  display: none;
+  padding: 1rem 1.2rem; border-radius: var(--radius-sm);
+  background: var(--gold-dim); border: 1px solid var(--line);
+  color: var(--text); margin-top: 1rem;
+}
+.form-success.show { display: block; animation: pop .35s var(--ease); }
+@media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }

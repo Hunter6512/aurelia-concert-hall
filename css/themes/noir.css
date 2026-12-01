@@ -1,0 +1,35 @@
+/* =========================================================
+   Theme: Noir Champagne — charcoal black with champagne gold
+   ========================================================= */
+
+html[data-theme="noir"] {
+  --bg: #121212;
+  --bg-2: #191919;
+  --bg-3: #222120;
+  --bg-deep: #0a0a0a;
+
+  --gold: #C9A96E;
+  --gold-soft: #dcc394;
+  --gold-bright: #f1e2bf;
+  --gold-deep: #9a7c45;
+  --on-gold: #121212;
+
+  --text: #EFEBE4;
+
+  --gold-rgb: 201 169 110;
+  --text-rgb: 239 235 228;
+  --deep-rgb: 10 10 10;
+  --warm-rgb: 80 68 55;
+
+  --poster-1: #2e2a25;
+  --poster-2: #34291f;
+  --poster-3: #29261f;
+  --poster-base: #0b0a09;
+  --poster-rgb: 8 8 8;
+  --poster-accent: 120 100 80;
+
+  --zone-vip: #C9A96E;
+  --zone-premium: #c78f73;
+  --zone-standard: #a9a49b;
+  --zone-balcony: #8fa1a8;
+}

@@ -1,0 +1,77 @@
+/* =========================================================
+   Design tokens — default theme "Aurelia Gold"
+   Every colour in the site comes from these variables.
+   A theme (css/themes/*.css) only needs to override the
+   "Theme palette" block; the "Derived" block follows along.
+   ========================================================= */
+
+:root {
+  /* ---------- Theme palette (overridden by themes) ---------- */
+  color-scheme: dark;
+
+  --bg: #241710;
+  --bg-2: #2b1c13;
+  --bg-3: #352318;
+  --bg-deep: #1a100b;
+
+  --gold: #D4AF37;
+  --gold-soft: #e5c866;
+  --gold-bright: #f3dc8f;
+  --gold-deep: #a8851f;
+  --on-gold: #241710;          /* text placed on gold surfaces */
+
+  --text: #F5EFE6;
+
+  /* Space-separated RGB channels, used for translucent colours */
+  --gold-rgb: 212 175 55;
+  --text-rgb: 245 239 230;
+  --deep-rgb: 26 16 11;        /* glass header, overlays */
+  --shadow-rgb: 0 0 0;
+  --warm-rgb: 120 60 25;       /* secondary ambient glow */
+
+  /* Poster art (event cards, venue images) — always dark */
+  --poster-1: #4a2c1a;
+  --poster-2: #5a2a1e;
+  --poster-3: #3d2a1a;
+  --poster-base: #160d08;
+  --poster-ink: #F5EFE6;
+  --poster-rgb: 20 12 8;
+  --poster-accent: 160 80 40;
+
+  /* Seat zones */
+  --zone-vip: #D4AF37;
+  --zone-premium: #d98b5b;
+  --zone-standard: #b8a993;
+  --zone-balcony: #8fa59a;
+
+  --grain-opacity: .06;
+  --grain-blend: overlay;
+
+  /* ---------- Derived (do not override in themes) ---------- */
+  --muted: rgb(var(--text-rgb) / .72);
+  --faint: rgb(var(--text-rgb) / .5);
+  --line: rgb(var(--gold-rgb) / .26);
+  --line-soft: rgb(var(--text-rgb) / .1);
+  --gold-dim: rgb(var(--gold-rgb) / .14);
+  --glass: rgb(var(--deep-rgb) / .82);
+
+  --grad-gold: linear-gradient(135deg, var(--gold-bright) 0%, var(--gold) 45%, var(--gold-deep) 100%);
+  --grad-text: linear-gradient(100deg, var(--gold) 0%, var(--gold-bright) 45%, var(--gold) 90%);
+
+  --shadow-sm: 0 8px 20px -12px rgb(var(--shadow-rgb) / .6);
+  --shadow-md: 0 30px 50px -30px rgb(var(--shadow-rgb) / .8);
+  --shadow-lg: 0 50px 100px -30px rgb(var(--shadow-rgb) / .9);
+  --glow: 0 0 0 1px rgb(var(--gold-rgb) / .35), 0 20px 60px -20px rgb(var(--gold-rgb) / .35);
+
+  /* ---------- Type ---------- */
+  --display: 'Cormorant Garamond', 'Noto Serif Thai', serif;
+  --serif: 'Noto Serif Thai', 'Cormorant Garamond', serif;
+  --sans: 'Sarabun', 'Noto Sans Thai', system-ui, sans-serif;
+
+  /* ---------- Layout & motion ---------- */
+  --radius: 16px;
+  --radius-sm: 10px;
+  --container: 1200px;
+  --header-h: 76px;
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}

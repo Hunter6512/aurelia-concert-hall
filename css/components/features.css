@@ -1,0 +1,52 @@
+/* =========================================================
+   Feature cards, icons, check-list
+   ========================================================= */
+
+.feature-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.feature {
+  position: relative;
+  padding: 2.3rem 2rem;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: linear-gradient(180deg, rgb(var(--gold-rgb) / .06), transparent 60%);
+  overflow: hidden;
+  transition: border-color .3s, transform .4s var(--ease), box-shadow .4s var(--ease);
+}
+/* gold hairline that draws across the top on hover */
+.feature::before {
+  content: ""; position: absolute; inset: 0 0 auto 0; height: 2px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  transform: scaleX(0); transition: transform .6s var(--ease);
+}
+.feature:hover { border-color: var(--line); transform: translateY(-4px); box-shadow: var(--shadow-md); }
+.feature:hover::before { transform: scaleX(1); }
+.feature p { color: var(--muted); margin: 0; }
+
+.feature-icon {
+  width: 56px; height: 56px; border-radius: 50%;
+  display: grid; place-items: center;
+  border: 1px solid var(--line);
+  background: radial-gradient(circle at 30% 30%, rgb(var(--gold-rgb) / .18), transparent 70%);
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  transition: background .3s, color .3s, box-shadow .3s;
+}
+.feature-icon svg { width: 26px; height: 26px; }
+.feature:hover .feature-icon,
+.info-card:hover .feature-icon {
+  background: var(--grad-gold); color: var(--on-gold);
+  box-shadow: 0 10px 24px -10px rgb(var(--gold-rgb) / .8);
+}
+
+@media (max-width: 900px) { .feature-grid { grid-template-columns: 1fr; } }
+
+.check-list { list-style: none; padding: 0; margin: 0 0 2rem; }
+.check-list li {
+  position: relative; padding-left: 2rem; margin-bottom: .8rem; color: var(--muted);
+}
+.check-list li::before {
+  content: ""; position: absolute; left: 0; top: .55em;
+  width: 14px; height: 8px;
+  border-left: 2px solid var(--gold); border-bottom: 2px solid var(--gold);
+  transform: rotate(-45deg);
+}

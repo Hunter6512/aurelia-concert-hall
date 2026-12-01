@@ -1,0 +1,51 @@
+/* =========================================================
+   About page — story visual, timeline, venues
+   ========================================================= */
+
+.about-visual {
+  position: relative; aspect-ratio: 4 / 5; border-radius: 200px 200px var(--radius) var(--radius);
+  overflow: hidden; border: 1px solid var(--line);
+  background:
+    radial-gradient(ellipse at 50% 15%, rgb(var(--gold-rgb) / .5), transparent 50%),
+    linear-gradient(180deg, var(--poster-3), var(--poster-base));
+  box-shadow: var(--shadow-md), 0 0 60px -20px rgb(var(--gold-rgb) / .35);
+}
+.about-visual svg { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--gold); }
+
+/* ---------- Timeline ---------- */
+.timeline { position: relative; max-width: 860px; margin: 0 auto; }
+.timeline::before {
+  content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 1px;
+  background: linear-gradient(180deg, transparent, var(--gold) 10%, var(--gold) 90%, transparent);
+}
+.tl-item { position: relative; width: 50%; padding: 0 3rem 3rem 0; text-align: right; }
+.tl-item:nth-child(even) { margin-left: 50%; padding: 0 0 3rem 3rem; text-align: left; }
+.tl-item::before {
+  content: ""; position: absolute; top: .55rem; right: -7px;
+  width: 13px; height: 13px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--gold);
+  box-shadow: 0 0 0 5px rgb(var(--gold-rgb) / .15), 0 0 16px rgb(var(--gold-rgb) / .5);
+}
+.tl-item:nth-child(even)::before { right: auto; left: -6px; }
+.tl-year { font-family: var(--display); font-size: 2rem; color: var(--gold); font-weight: 600; line-height: 1.2; }
+.tl-item h3 { margin: .3rem 0 .4rem; font-size: 1.15rem; }
+.tl-item p { color: var(--muted); margin: 0; }
+@media (max-width: 760px) {
+  .timeline::before { left: 7px; }
+  .tl-item, .tl-item:nth-child(even) { width: 100%; margin-left: 0; padding: 0 0 2.4rem 2.4rem; text-align: left; }
+  .tl-item::before, .tl-item:nth-child(even)::before { left: 1px; right: auto; }
+}
+
+/* ---------- Venues ---------- */
+.venue-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
+.venue {
+  border: 1px solid var(--line-soft); border-radius: var(--radius); overflow: hidden; background: var(--bg);
+  transition: transform .4s var(--ease), box-shadow .4s var(--ease), border-color .4s;
+}
+.venue:hover { transform: translateY(-6px); border-color: transparent; box-shadow: var(--glow), var(--shadow-md); }
+.venue .event-art { aspect-ratio: 16 / 11; }
+.venue-body { padding: 1.6rem; }
+.venue-body p { color: var(--muted); margin-bottom: 1rem; }
+.venue-specs { display: flex; gap: 1.5rem; font-size: .88rem; color: var(--faint); }
+.venue-specs strong { display: block; color: var(--gold); font-size: 1.1rem; font-family: var(--display); }
+@media (max-width: 900px) { .venue-grid { grid-template-columns: 1fr; } }

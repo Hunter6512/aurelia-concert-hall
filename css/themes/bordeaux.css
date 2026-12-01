@@ -1,0 +1,35 @@
+/* =========================================================
+   Theme: Bordeaux Velvet — opera-house burgundy and gold
+   ========================================================= */
+
+html[data-theme="bordeaux"] {
+  --bg: #2a0f17;
+  --bg-2: #33131d;
+  --bg-3: #3f1824;
+  --bg-deep: #1c0910;
+
+  --gold: #E2B95C;
+  --gold-soft: #eccb80;
+  --gold-bright: #f7e2aa;
+  --gold-deep: #ad8530;
+  --on-gold: #2a0f17;
+
+  --text: #F8EDE9;
+
+  --gold-rgb: 226 185 92;
+  --text-rgb: 248 237 233;
+  --deep-rgb: 28 9 16;
+  --warm-rgb: 150 30 55;
+
+  --poster-1: #5a1a2a;
+  --poster-2: #4a1a3a;
+  --poster-3: #4d1622;
+  --poster-base: #16060c;
+  --poster-rgb: 18 5 10;
+  --poster-accent: 170 40 70;
+
+  --zone-vip: #E2B95C;
+  --zone-premium: #e58a7c;
+  --zone-standard: #c9aeb0;
+  --zone-balcony: #9db5a4;
+}
